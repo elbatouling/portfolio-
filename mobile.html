@@ -7,16 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <!-- <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-</script> -->
-<!-- <script type="text/javascript">
-   (function(){
-      emailjs.init({
-        publicKey: "FJKt9AWVHsEn9pXbz",
-      });
-   })();
-</script> -->
     <style>
         :root {
             --bg: #0f2027;
@@ -87,7 +77,6 @@
             50%       { transform: scale(1.2); opacity: 1; }
         }
 
-        /* SVG wrapper — like index.html */
         .loader-svg-wrap {
             position: relative;
             width: 220px; height: 220px;
@@ -95,7 +84,6 @@
             z-index: 1;
         }
 
-        /* SVG animated draw — same style as index.html */
         #loader-svg {
             position: absolute;
             width: 220px; height: 220px;
@@ -113,7 +101,6 @@
             100% { stroke-dashoffset: 0; }
         }
 
-        /* Double spinning rings — like mobile.html */
         .loader-rings {
             position: absolute;
             width: 160px; height: 160px;
@@ -136,7 +123,6 @@
             animation: spin 3s linear infinite reverse;
         }
 
-        /* Third inner ring */
         .loader-ring-inner {
             position: absolute;
             inset: 30px;
@@ -146,7 +132,6 @@
             animation: spin 1.5s linear infinite;
         }
 
-        /* Center initials */
         .loader-initials {
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
@@ -162,107 +147,106 @@
             50%       { opacity: 0.7; text-shadow: 0 0 35px rgba(77,208,225,1); }
         }
         .mail-modal-overlay {
-    position: fixed; inset: 0; z-index: 9999;
-    background: rgba(10,20,30,0.85);
-    backdrop-filter: blur(12px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1.5rem;
-    opacity: 0; visibility: hidden;
-    transition: all 0.4s ease;
-}
-.mail-modal-overlay.show { opacity: 1; visibility: visible; }
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(10,20,30,0.85);
+            backdrop-filter: blur(12px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 1.5rem;
+            opacity: 0; visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .mail-modal-overlay.show { opacity: 1; visibility: visible; }
 
-.mail-modal {
-    width: 100%; max-width: 320px;
-    background: linear-gradient(135deg, rgba(44,83,100,0.95), rgba(15,32,39,0.98));
-    border: 1px solid rgba(77,208,225,0.3);
-    border-radius: 24px;
-    padding: 2.2rem 1.8rem;
-    text-align: center;
-    position: relative; overflow: hidden;
-    transform: translateY(30px) scale(0.95);
-    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(77,208,225,0.1);
-}
-.mail-modal-overlay.show .mail-modal { transform: translateY(0) scale(1); }
+        .mail-modal {
+            width: 100%; max-width: 320px;
+            background: linear-gradient(135deg, rgba(44,83,100,0.95), rgba(15,32,39,0.98));
+            border: 1px solid rgba(77,208,225,0.3);
+            border-radius: 24px;
+            padding: 2.2rem 1.8rem;
+            text-align: center;
+            position: relative; overflow: hidden;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(77,208,225,0.1);
+        }
+        .mail-modal-overlay.show .mail-modal { transform: translateY(0) scale(1); }
 
-.mail-modal::before { content:''; position:absolute; top:12px; left:12px; width:16px; height:16px; border:2px solid rgba(77,208,225,0.4); border-width:2px 0 0 2px; border-radius:3px 0 0 0; }
-.mail-modal::after  { content:''; position:absolute; bottom:12px; right:12px; width:16px; height:16px; border:2px solid rgba(77,208,225,0.4); border-width:0 2px 2px 0; border-radius:0 0 3px 0; }
+        .mail-modal::before { content:''; position:absolute; top:12px; left:12px; width:16px; height:16px; border:2px solid rgba(77,208,225,0.4); border-width:2px 0 0 2px; border-radius:3px 0 0 0; }
+        .mail-modal::after  { content:''; position:absolute; bottom:12px; right:12px; width:16px; height:16px; border:2px solid rgba(77,208,225,0.4); border-width:0 2px 2px 0; border-radius:0 0 3px 0; }
 
-.modal-icon-wrap {
-    width: 76px; height: 76px;
-    margin: 0 auto 1.4rem;
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-}
-.modal-ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    border-top-color: var(--cyan);
-    border-right-color: rgba(77,208,225,0.2);
-    animation: spin 3s linear infinite;
-}
-.modal-ring.r2 {
-    inset: 8px;
-    border-top-color: transparent;
-    border-bottom-color: var(--cyan);
-    border-left-color: rgba(77,208,225,0.15);
-    animation: spin 2s linear infinite reverse;
-}
-.modal-icon-inner {
-    width: 50px; height: 50px;
-    border-radius: 50%;
-    background: rgba(77,208,225,0.12);
-    border: 1px solid rgba(77,208,225,0.4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; color: var(--cyan);
-    box-shadow: 0 0 24px rgba(77,208,225,0.2);
-    animation: iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
-    position: relative; z-index: 1;
-}
-@keyframes iconPop {
-    from { transform: scale(0) rotate(-20deg); opacity:0; }
-    to   { transform: scale(1) rotate(0deg);  opacity:1; }
-}
+        .modal-icon-wrap {
+            width: 76px; height: 76px;
+            margin: 0 auto 1.4rem;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-ring {
+            position: absolute; inset: 0;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            border-top-color: var(--cyan);
+            border-right-color: rgba(77,208,225,0.2);
+            animation: spin 3s linear infinite;
+        }
+        .modal-ring.r2 {
+            inset: 8px;
+            border-top-color: transparent;
+            border-bottom-color: var(--cyan);
+            border-left-color: rgba(77,208,225,0.15);
+            animation: spin 2s linear infinite reverse;
+        }
+        .modal-icon-inner {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: rgba(77,208,225,0.12);
+            border: 1px solid rgba(77,208,225,0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: var(--cyan);
+            box-shadow: 0 0 24px rgba(77,208,225,0.2);
+            animation: iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+            position: relative; z-index: 1;
+        }
+        @keyframes iconPop {
+            from { transform: scale(0) rotate(-20deg); opacity:0; }
+            to   { transform: scale(1) rotate(0deg);  opacity:1; }
+        }
 
-.modal-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.58rem; letter-spacing: 3px;
-    color: var(--cyan); text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    animation: fadeUp 0.4s ease 0.3s both;
-}
-.modal-title {
-    font-size: 1.25rem; font-weight: 800; color: #fff;
-    margin-bottom: 0.5rem; letter-spacing: -0.3px;
-    animation: fadeUp 0.4s ease 0.4s both;
-}
-.modal-line {
-    width: 36px; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    margin: 0 auto 1rem;
-    animation: fadeUp 0.4s ease 0.45s both;
-}
-.modal-msg {
-    font-size: 0.82rem; color: rgba(255,255,255,0.6);
-    line-height: 1.7; margin-bottom: 1.6rem;
-    animation: fadeUp 0.4s ease 0.5s both;
-}
-.modal-btn {
-    width: 100%; height: 46px;
-    background: var(--cyan); color: #0f2027;
-    border: none; border-radius: 12px;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.85rem; font-weight: 800;
-    letter-spacing: 1px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-    transition: all 0.3s ease;
-    animation: fadeUp 0.4s ease 0.6s both;
-}
-.modal-btn:active { transform: scale(0.97); opacity: 0.9; }
+        .modal-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.58rem; letter-spacing: 3px;
+            color: var(--cyan); text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            animation: fadeUp 0.4s ease 0.3s both;
+        }
+        .modal-title {
+            font-size: 1.25rem; font-weight: 800; color: #fff;
+            margin-bottom: 0.5rem; letter-spacing: -0.3px;
+            animation: fadeUp 0.4s ease 0.4s both;
+        }
+        .modal-line {
+            width: 36px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            margin: 0 auto 1rem;
+            animation: fadeUp 0.4s ease 0.45s both;
+        }
+        .modal-msg {
+            font-size: 0.82rem; color: rgba(255,255,255,0.6);
+            line-height: 1.7; margin-bottom: 1.6rem;
+            animation: fadeUp 0.4s ease 0.5s both;
+        }
+        .modal-btn {
+            width: 100%; height: 46px;
+            background: var(--cyan); color: #0f2027;
+            border: none; border-radius: 12px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem; font-weight: 800;
+            letter-spacing: 1px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+            transition: all 0.3s ease;
+            animation: fadeUp 0.4s ease 0.6s both;
+        }
+        .modal-btn:active { transform: scale(0.97); opacity: 0.9; }
 
-        /* Name — same as index.html logo-name */
         .loader-name-wrap {
             overflow: hidden;
             z-index: 1;
@@ -282,7 +266,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Progress bar */
         .loader-bar-wrap {
             display: flex; flex-direction: column;
             align-items: center; gap: 0.6rem;
@@ -323,7 +306,6 @@
             text-transform: uppercase;
         }
 
-        /* Floating particles */
         .loader-particle {
             position: absolute;
             width: 3px; height: 3px;
@@ -347,6 +329,18 @@
         @keyframes spin    { to { transform: rotate(360deg); } }
         @keyframes loadBar { to { width: 100%; } }
         @keyframes fadeIn  { to { opacity: 1; } }
+
+        /* Animations used by the inline project previews */
+        @keyframes mp     { 0%,100%{opacity:.5} 50%{opacity:1} }
+        @keyframes aipulse { 0%,100%{opacity:.4;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+        @keyframes aibar  { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+        /* Preview box used by Gestion de Colis and SVM cards */
+        .project-preview {
+            width: 100%; height: 160px;
+            display: flex;
+            overflow: hidden;
+        }
 
         /* ── NOISE TEXTURE OVERLAY ── */
         body::before {
@@ -386,7 +380,6 @@
             overflow: hidden;
         }
 
-        /* Glow orb */
         .hero::before {
             content: '';
             position: absolute;
@@ -477,7 +470,7 @@
             color: var(--muted);
             line-height: 1.75;
             margin-bottom: 2rem;
-            max-width: 300px;
+            max-width: 340px;
             opacity: 0;
             animation: fadeUp 0.6s ease 3.4s forwards;
         }
@@ -569,7 +562,6 @@
             border-color: var(--cyan);
         }
 
-        /* Scroll indicator */
         .scroll-hint {
             position: absolute;
             bottom: 2.5rem; left: 1.5rem;
@@ -977,7 +969,6 @@
            PROJECT PREVIEWS — ANIMATED
         ══════════════════════════════════ */
 
-        /* Shared base for all previews */
         [class^="preview-"] {
             flex-direction: column !important;
             align-items: center !important;
@@ -1516,7 +1507,6 @@
             cursor: default;
         }
 
-        /* Animated left accent bar */
         .cert-card::before {
             content: '';
             position: absolute;
@@ -1529,7 +1519,6 @@
             transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
         }
 
-        /* Shimmer sweep on hover/active */
         .cert-card::after {
             content: '';
             position: absolute;
@@ -1565,7 +1554,6 @@
             position: relative;
             overflow: hidden;
         }
-        /* Pulse ring on icon */
         .cert-icon::after {
             content: '';
             position: absolute; inset: -2px;
@@ -1803,7 +1791,7 @@
         .stat-label { color: rgba(255,255,255,0.55); }
             .hero-name { font-size: 2.2rem; }
             .skills-grid { grid-template-columns: repeat(2, 1fr); }
-        
+
     </style>
 </head>
 <body>
@@ -1813,46 +1801,36 @@
 <!-- LOADER — Combined SVG + Ring -->
 <div id="loader">
 
-    <!-- Floating particles -->
     <div class="loader-particle"></div>
     <div class="loader-particle"></div>
     <div class="loader-particle"></div>
     <div class="loader-particle"></div>
     <div class="loader-particle"></div>
 
-    <!-- SVG + Rings combined -->
     <div class="loader-svg-wrap">
-        <!-- Animated SVG — same style as index.html -->
         <svg id="loader-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- E letter -->
             <polyline points="35,25 20,25 20,75 35,75" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="20" y1="50" x2="32" y2="50" stroke-linecap="round"/>
-            <!-- H letter -->
             <line x1="52" y1="25" x2="52" y2="75" stroke-linecap="round"/>
             <line x1="52" y1="50" x2="68" y2="50" stroke-linecap="round"/>
             <line x1="68" y1="25" x2="68" y2="75" stroke-linecap="round"/>
-            <!-- Decorative corner brackets -->
             <polyline points="5,15 5,5 15,5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
             <polyline points="85,5 95,5 95,15" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
             <polyline points="5,85 5,95 15,95" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
             <polyline points="85,95 95,95 95,85" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
         </svg>
 
-        <!-- Spinning rings -->
         <div class="loader-rings">
             <div class="loader-ring-inner"></div>
         </div>
 
-        <!-- Center initials -->
         <div class="loader-initials">EH</div>
     </div>
 
-    <!-- Name — same as index.html -->
     <div class="loader-name-wrap">
         <div class="loader-name">Elbatoul Hnagnag</div>
     </div>
 
-    <!-- Progress bar -->
     <div class="loader-bar-wrap">
         <div class="loader-bar">
             <div class="loader-bar-inner"></div>
@@ -1886,7 +1864,7 @@
         <div class="hero-role">Cybersecurity Engineering · ENSET Mohammedia</div>
 
         <p class="hero-bio">
-            2nd year Cybersecurity Engineering student at ENSET Mohammedia. Motivated and passionate about information systems security.
+            Third-year Cybersecurity Engineering student at ENSET Mohammedia. Focused on pentesting, application security, SOC/SIEM and AI applied to security. Looking for a PFE internship starting February 2027.
         </p>
 
         <div class="hero-socials">
@@ -1947,6 +1925,12 @@
         <!-- Work -->
         <div id="work-tab" class="timeline">
             <div class="timeline-item reveal">
+                <div class="tl-date"><i class='bx bx-shield-quarter'></i> 2026 · PFA</div>
+                <div class="tl-title">Cybersecurity Intern — Tython</div>
+                <div class="tl-desc">Authorized security audit of a web platform: web and API pentesting, reporting and remediation recommendations.</div>
+                <span class="tl-badge">Pentest · AppSec</span>
+            </div>
+            <div class="timeline-item reveal" style="transition-delay:0.05s">
                 <div class="tl-date"><i class='bx bx-briefcase'></i> 2025 · 3 Months</div>
                 <div class="tl-title">Web Developer — Smart Coming</div>
                 <div class="tl-desc">Responsible for developing the back-end of Smart Coming's website, implementing server-side logic, database management, and APIs.</div>
@@ -1987,7 +1971,7 @@
                 <span class="tl-badge">SMI</span>
             </div>
             <div class="timeline-item reveal" style="transition-delay:0.3s">
-                <div class="tl-date"><i class='bx bx-lock-alt'></i> 2024 – In Progress</div>
+                <div class="tl-date"><i class='bx bx-lock-alt'></i> 2025 – In Progress</div>
                 <div class="tl-title">Cybersecurity Engineering</div>
                 <div class="tl-desc">Cycle Ingénieur, Cybersecurity & Confiance Numérique, ENSET Mohammedia.</div>
                 <span class="tl-badge">In Progress</span>
@@ -2001,6 +1985,19 @@
     <section class="skills-section reveal" id="skills">
         <div class="section-label">Skills</div>
         <h2 class="section-title">Tech<br>Stack</h2>
+
+        <!-- Cybersecurity -->
+        <div class="skill-group reveal">
+            <div class="skill-group-label">Cybersecurity</div>
+            <div class="skills-grid">
+                <div class="skill-chip"><i class='bx bx-shield-quarter'></i><span>Cyber Defense</span></div>
+                <div class="skill-chip"><i class='bx bx-bug'></i><span>Threat Analysis</span></div>
+                <div class="skill-chip"><i class='bx bx-lock-alt'></i><span>IT Security</span></div>
+                <div class="skill-chip"><i class='bx bx-shield-alt-2'></i><span>Wazuh SIEM</span></div>
+                <div class="skill-chip"><i class='bx bx-bug-alt'></i><span>Burp Suite</span></div>
+                <div class="skill-chip"><i class='bx bx-terminal'></i><span>Kali Linux</span></div>
+            </div>
+        </div>
 
         <!-- Front-End -->
         <div class="skill-group reveal">
@@ -2056,16 +2053,6 @@
             </div>
         </div>
 
-        <!-- Cybersecurity -->
-        <!-- <div class="skill-group reveal" style="transition-delay:0.5s">
-            <div class="skill-group-label">Cybersecurity</div>
-            <div class="skills-grid">
-                <div class="skill-chip"><i class='bx bx-shield-quarter'></i><span>Cyber Defense</span></div>
-                <div class="skill-chip"><i class='bx bx-bug'></i><span>Threat Analysis</span></div>
-                <div class="skill-chip"><i class='bx bx-lock-alt'></i><span>IT Security</span></div>
-            </div>
-        </div> -->
-        
     </section>
 
     <!-- ══════════════════════════════════
@@ -2090,20 +2077,13 @@
                     <p>Designing interactive and user-friendly interfaces using HTML, CSS, and JavaScript.</p>
                 </div>
             </div>
-            <!-- <div class="service-card reveal" style="transition-delay:0.2s">
-                <div class="service-icon"><i class='bx bxs-paint'></i></div>
-                <div class="service-info">
-                    <h3>UI/UX Design</h3>
-                    <p>Crafting visually appealing and intuitive user experiences.</p>
-                </div>
-            </div> -->
-            <!-- <div class="service-card reveal" style="transition-delay:0.3s">
+            <div class="service-card reveal" style="transition-delay:0.2s">
                 <div class="service-icon"><i class='bx bx-shield-quarter'></i></div>
                 <div class="service-info">
-                    <h3>Cybersecurity</h3>
-                    <p>Implementing security best practices to protect websites and applications.</p>
+                    <h3>Security Audit &amp; Pentest</h3>
+                    <p>Web and API vulnerability assessment, SOC/SIEM setup, and security hardening.</p>
                 </div>
-            </div> -->
+            </div>
         </div>
     </section>
 
@@ -2115,11 +2095,94 @@
         <h2 class="section-title">My<br>Projects</h2>
 
         <div class="projects-scroll">
-             <!-- Gestion de Colis JavaFX -->
+
+            <!-- Wazuh SOC Lab -->
+            <div class="project-card reveal">
+                <div class="project-img-placeholder preview-scanner">
+                    <div class="scan-terminal">
+                        <div class="scan-bar"></div>
+                        <div class="scan-line">$ wazuh agent connected</div>
+                        <div class="scan-line s2 ok">✓ SIEM/EDR active</div>
+                        <div class="scan-shield"><i class='bx bx-shield-quarter'></i></div>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="project-tag">Wazuh</span>
+                        <span class="project-tag">AWS</span>
+                        <span class="project-tag">SOC</span>
+                    </div>
+                    <div class="project-title">Wazuh SOC Lab on AWS</div>
+                    <p class="project-desc">Multi-OS SOC platform: Wazuh SIEM/EDR on AWS with Linux and Windows Server agents.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/elbatouling/cybersecurity-projects/tree/main/wazuh-aws-lab" target="_blank" class="project-link filled">
+                            <i class='bx bxl-github'></i> Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevSecOps -->
+            <div class="project-card reveal" style="transition-delay:0.05s">
+                <div class="project-img-placeholder preview-scanner">
+                    <div class="scan-terminal">
+                        <div class="scan-bar"></div>
+                        <div class="scan-line">$ build → scan → deploy</div>
+                        <div class="scan-line s2 ok">✓ security checks passed</div>
+                        <div class="scan-shield"><i class='bx bx-shield-quarter'></i></div>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">DevSecOps</span>
+                        <span class="project-tag">CI/CD</span>
+                    </div>
+                    <div class="project-title">DevSecOps Pipeline</div>
+                    <p class="project-desc">DevSecOps pipeline for a Java application.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/elbatouling/cybersecurity-projects/tree/main/devsecops-java" target="_blank" class="project-link filled">
+                            <i class='bx bxl-github'></i> Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SafeScanner -->
+            <div class="project-card reveal" style="transition-delay:0.1s">
+                <div class="project-img-placeholder preview-scanner">
+                    <div class="scan-terminal">
+                        <div class="scan-bar"></div>
+                        <div class="scan-line">$ scanning url...</div>
+                        <div class="scan-line s2">› checking threats</div>
+                        <div class="scan-line s3 ok">✓ report ready</div>
+                        <div class="scan-shield"><i class='bx bx-shield-quarter'></i></div>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Cybersecurity</span>
+                        <span class="project-tag">AI</span>
+                    </div>
+                    <div class="project-title">SafeScanner</div>
+                    <p class="project-desc">A web-based tool for scanning and detecting security threats. Users can input data or URLs and get inspection results.</p>
+                    <div class="project-links">
+                        <a href="https://safescaner.kesug.com/?i=1" target="_blank" class="project-link filled">
+                            <i class='bx bx-link-external'></i> Live
+                        </a>
+                        <a href="https://github.com/elbatouling/cybersecurity-projects/tree/main/safescanner" target="_blank" class="project-link">
+                            <i class='bx bxl-github'></i> Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestion de Colis JavaFX -->
             <div class="project-card reveal" style="transition-delay:.21s">
                 <div class="project-preview" style="background:linear-gradient(160deg,#0a1f2e,#0f2d1a);flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;">
                     <div style="display:flex;gap:8px;align-items:center;">
-                        <div style="font-size:1.8rem;color:#69f0ae;animation:iconPop 2s ease-in-out infinite;">📦</div>
+                        <div style="font-size:1.8rem;color:#69f0ae;">📦</div>
                         <div style="display:flex;flex-direction:column;gap:4px;">
                             <div style="width:80px;height:6px;background:rgba(105,240,174,0.4);border-radius:3px;animation:mp 2s ease-in-out infinite;"></div>
                             <div style="width:55px;height:4px;background:rgba(105,240,174,0.2);border-radius:3px;"></div>
@@ -2137,12 +2200,12 @@
                     <div class="project-title">Gestion de Colis — JavaFX</div>
                     <p class="project-desc">Application desktop 3-couches (DAO/Service/UI) pour gérer colis et livreurs, avec export CSV asynchrone et threading JavaFX.</p>
                     <div class="project-links">
-                        <a href="https://github.com/elbatouling" target="_blank" class="project-link filled"><i class='bx bxl-github'></i> Code</a>
+                        <span class="project-tag">Private repository</span>
                     </div>
                 </div>
             </div>
 
-               <!-- SVM Violence Detector -->
+            <!-- SVM Violence Detector -->
             <div class="project-card reveal" style="transition-delay:.28s">
                 <div class="project-preview" style="background:linear-gradient(160deg,#1a0a0a,#2d1010);flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;">
                     <div style="display:flex;align-items:center;gap:10px;">
@@ -2160,11 +2223,11 @@
                     <div class="project-title">SVM Violence Detector</div>
                     <p class="project-desc">Détecteur de contenu violent basé sur SVM. Classification binaire avec séparation linéaire et noyaux non-linéaires.</p>
                     <div class="project-links">
-                        <a href="https://github.com/elbatouling" target="_blank" class="project-link filled"><i class='bx bxl-github'></i> Code</a>
+                        <a href="https://github.com/MohamedSAIFI0/SVM-violence_classifier" target="_blank" class="project-link filled"><i class='bx bxl-github'></i> Code</a>
                     </div>
                 </div>
             </div>
- 
+
             <!-- 2 — Word Scramble Game -->
             <div class="project-card reveal" style="transition-delay:0.07s">
                 <div class="project-img-placeholder preview-scramble">
@@ -2291,7 +2354,7 @@
                         <a href="https://elbatouling.github.io/animated-login-register-with-html-css-js/" target="_blank" class="project-link filled">
                             <i class='bx bx-link-external'></i> Live
                         </a>
-                        <a href="#" target="_blank" class="project-link">
+                        <a href="https://github.com/elbatouling/animated-login-register-with-html-css-js" target="_blank" class="project-link">
                             <i class='bx bxl-github'></i> Code
                         </a>
                     </div>
@@ -2439,7 +2502,6 @@
 
             <!-- 10 — CSS Lamp with Slider -->
             <div class="project-card reveal" style="transition-delay:0.63s">
-                <!-- Custom animated placeholder mimicking the lamp -->
                 <div class="project-img-placeholder lamp-preview">
                     <div class="lamp-cord"></div>
                     <div class="lamp-shade"></div>
@@ -2458,36 +2520,6 @@
                             <i class='bx bx-link-external'></i> Live
                         </a>
                         <a href="https://github.com/elbatouling/css-lamp-with-slider-control" target="_blank" class="project-link">
-                            <i class='bx bxl-github'></i> Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-                        <!-- 1 — SafeScanner -->
-            <div class="project-card reveal">
-                <div class="project-img-placeholder preview-scanner">
-                    <div class="scan-terminal">
-                        <div class="scan-bar"></div>
-                        <div class="scan-line">$ scanning url...</div>
-                        <div class="scan-line s2">› checking threats</div>
-                        <div class="scan-line s3 ok">✓ report ready</div>
-                        <div class="scan-shield"><i class='bx bx-shield-quarter'></i></div>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Cybersecurity</span>
-                        <span class="project-tag">AI</span>
-                    </div>
-                    <div class="project-title">SafeScanner</div>
-                    <p class="project-desc">A web-based tool for scanning and detecting security threats. Users can input data or URLs and get inspection results.</p>
-                    <div class="project-links">
-                        <a href="https://safescaner.kesug.com/?i=1" target="_blank" class="project-link filled">
-                            <i class='bx bx-link-external'></i> Live
-                        </a>
-                        <a href="https://github.com/elbatouling/safescaner" target="_blank" class="project-link">
                             <i class='bx bxl-github'></i> Code
                         </a>
                     </div>
@@ -2683,13 +2715,12 @@
     <section class="contact-section" id="contact">
         <div class="section-label">Contact</div>
         <h2 class="section-title">Let's Work<br>Together</h2>
+        <p class="project-desc" style="margin-top:-1.5rem;margin-bottom:1.8rem;">I'm open to a PFE internship starting February 2027, as well as collaborations.</p>
 
         <form class="contact-form reveal">
-            <!-- <input type="hidden" name="access_key" value="823b84f1-f8fe-4497-8981-1e900b78acab"> -->
             <div class="field-wrap">
                 <label class="field-label">Full Name</label>
-                <!-- <input type="text" name="name" class="field" placeholder="Your name" required> -->
-                 <input type="text" id="name" name="name" class="field" placeholder="Your name" required>
+                <input type="text" id="name" name="name" class="field" placeholder="Your name" required>
             </div>
             <div class="field-wrap">
                 <label class="field-label">Email</label>
@@ -2742,13 +2773,12 @@ async function sendMail() {
         return;
     }
 
-    // État chargement
     btn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Sending...";
     btn.disabled = true;
     btn.style.opacity = "0.7";
 
     const formData = {
-        access_key: "0b9be151-42e9-4c89-9dbd-00a36e080e33", // ← colle ta clé Web3Forms ici
+        access_key: "0b9be151-42e9-4c89-9dbd-00a36e080e33",
         name: name,
         email: email,
         message: message,
@@ -2782,7 +2812,7 @@ async function sendMail() {
         console.error(error);
     }
 }
-    function showMailModal(type) {
+function showMailModal(type) {
     document.getElementById('mailModal').classList.add('show');
 }
 function closeMailModal() {
@@ -2793,6 +2823,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === this) closeMailModal();
     });
 });
+
     /* ── REDIRECT DESKTOP ── */
     if (window.innerWidth > 768) {
         window.location.href = 'index.html';
@@ -2847,14 +2878,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
         btn.classList.add('active');
 
-        // Re-trigger reveals in the newly shown tab
         document.querySelectorAll('#' + which + '-tab .reveal').forEach(el => {
             el.classList.remove('visible');
             setTimeout(() => observer.observe(el), 50);
         });
     }
 
-    /* ── SMOOTH CLICK FEEDBACK (ripple) ── */
+    /* ── SMOOTH CLICK FEEDBACK ── */
     document.querySelectorAll('.skill-chip, .service-card, .project-card, .timeline-item, .cert-card').forEach(el => {
         el.addEventListener('touchstart', () => {}, { passive: true });
     });
